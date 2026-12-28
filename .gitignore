@@ -26,3 +26,10 @@ checkpoints/
 *.png
 *.jpg
 *.tif
+
+!assets/framework.png
+!examples/expected/*.png
+examples/ir/
+examples/vi/
+*.asv
+*.mex*
