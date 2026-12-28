@@ -33,7 +33,7 @@ python test.py --ir data/MSRS_Split/test/ir --vi data/MSRS_Split/test/vi --datas
 
 `test.py` loads the [Table I fusion checkpoint](fusion_K3_H075.pth) by default. It contains the complete model after joint training (K = 3, H = 0.75). Its SHA-256 digest is `bffbb2fd1cca3d79f1a86a020451a0936640dae246aea307849859d402e25792`.
 
-The predicted image is saved as an 8-bit PNG named after the infrared input. Use a new or empty output folder. The device defaults to CUDA when available and CPU otherwise.
+The predicted image is saved as an 8-bit PNG named after the infrared input. Use a new or empty output folder. The script uses CUDA when a GPU is available and falls back to CPU otherwise. Add `--device cpu` to force CPU inference.
 
 ## Verification
 

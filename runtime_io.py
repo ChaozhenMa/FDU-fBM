@@ -12,7 +12,11 @@ def sha256(path):
 
 
 def select_device(value='auto'):
-    return torch.device('cuda' if torch.cuda.is_available() else 'cpu') if value == 'auto' else torch.device(value)
+    if value != 'auto':
+        return torch.device(value)
+    # Some Windows CUDA builds report availability even when all GPUs are hidden.
+    use_cuda = torch.cuda.is_available() and torch.cuda.device_count() > 0
+    return torch.device('cuda' if use_cuda else 'cpu')
 
 
 def load_model(checkpoint, device):
