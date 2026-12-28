@@ -12,17 +12,22 @@ FDU-fBM fuses a registered infrared and visible image pair in three deterministi
 
 ## Quick start
 
-The [trained fusion model](fusion_K3_H075.pth) from Table I is included. Run the following commands from the repository root in a clean Python environment. Install an appropriate CPU or CUDA build of PyTorch for your platform.
+The [trained fusion model](fusion_K3_H075.pth) from Table I is included. Install the dependencies once in a Python environment with a suitable CPU or CUDA build of PyTorch. From the repository root, run:
 
 ```bash
 python -m pip install -r requirements.txt
-python prepare_msrs.py --split examples
-python test.py --ir examples/ir --vi examples/vi --out results/demo
+python test.py
 ```
 
-The second command retrieves **three pairs** from the official [MSRS repository](https://github.com/Linfeng-Tang/MSRS) and verifies the six files. The last command writes fused PNGs and an inference report. No training or MATLAB installation is needed for inference.
+**PyCharm:** select the environment with the dependencies installed, right-click `test.py` and choose **Run**. Leave the script parameters empty. No training, manual checkpoint selection or MATLAB installation is needed.
 
-To fuse your own aligned images of the same dimensions, supply two files or two directories with matching filenames. Use a new or empty output directory for each run.
+On the first run, `test.py` downloads **three aligned pairs** from the official [MSRS repository](https://github.com/Linfeng-Tang/MSRS) and verifies all six files by SHA-256. This requires access to `raw.githubusercontent.com`. Subsequent runs reuse the verified images in `examples/ir` and `examples/vi` offline. Each run prints its output path and saves three PNGs and `inference_report.json` in a new `results/demo_*/` folder.
+
+For an **offline demo**, run `python prepare_msrs.py --split examples --source path/to/MSRS-main` once with the original upstream train/test tree, then run `python test.py`. Alternatively, copy the verified `examples/ir` and `examples/vi` folders from a previous run. Keep your own images in separate folders.
+
+### Fuse your own images
+
+Supply both `--ir` and `--vi` to bypass the demo and all downloads. Use two aligned images of the same dimensions or two directories with matching filenames. If you omit `--out`, each run creates a new `results/fused_*/` folder. An explicit output folder must be new or empty to protect earlier results.
 
 ```bash
 python test.py --ir path/to/ir.png --vi path/to/vi.png --out results/single

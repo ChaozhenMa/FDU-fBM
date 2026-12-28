@@ -60,14 +60,14 @@ def transfer(item):
         stream.write(data)
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--split", choices=("examples", "all", "train", "val", "test"),
                     default="examples", help="Download three example pairs by default.")
     ap.add_argument("--source", type=Path, help="Read an extracted upstream MSRS tree offline")
     ap.add_argument("--out", type=Path, help="Output root (examples or data/MSRS_Split)")
     ap.add_argument("--workers", type=int, choices=range(1, 9), default=4)
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     demos = args.split == "examples"
     out = args.out or ROOT / ("examples" if demos else "data/MSRS_Split")
     if args.source and args.source.resolve() == out.resolve():
